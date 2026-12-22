@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Fructificadora · Monitor 3D</title>
+  </head>
+  <body>
+    <div id="scene"></div>
+
+    <div id="panel">
+      <div class="ttl"><b>Fructificadora</b> · Monitor 3D <span class="src" id="srcTag">SIM</span><button id="panelToggle" class="panel-toggle" aria-label="Minimizar panel" title="Minimizar">−</button></div>
+
+      <div class="seg">
+        <button id="mAuto" class="on">Simulación</button>
+        <button id="mMan">Manual</button>
+      </div>
+
+      <div class="campos-row">
+        <button id="toggleCampos" class="campos-btn">Campos · Temp</button>
+        <button id="toggleCamposHum" class="campos-btn">Campos · HR</button>
+        <button id="toggleCampos3D" class="campos-btn">Flujo aire</button>
+        <button id="toggleCamposResult" class="campos-btn">Flujo resultante</button>
+      </div>
+
+      <div class="readouts">
+        <div class="ro"><div class="lab">Humedad</div><div class="val" id="hVal">80<span>%RH</span></div></div>
+        <div class="ro"><div class="lab">Temperatura</div><div class="val" id="tVal">18<span>°C</span></div></div>
+      </div>
+
+      <div class="ctl hidden" id="manualCtl">
+        <label>Humedad relativa <b><span id="hSet">80</span>%</b></label>
+        <input type="range" id="hRange" min="60" max="100" step="0.5" value="80" />
+        <div style="height:9px"></div>
+        <label>Temperatura <b><span id="tSet">18</span>°C</b></label>
+        <input type="range" id="tRange" min="8" max="30" step="0.5" value="18" />
+      </div>
+
+      <div class="band">
+        <div class="blab"><span>60%</span><span>banda objetivo 85–92%</span><span>100%</span></div>
+        <div class="track"><div class="target"></div><div class="needle" id="needle"></div></div>
+      </div>
+
+      <div class="status">
+        <div class="st"><div class="led" id="relayLed"></div>
+          <div class="stxt"><small>Relé</small><span id="relayTxt">Apagado</span></div></div>
+        <div class="st"><div class="led" id="humLed"></div>
+          <div class="stxt"><small>Humidificador</small><span id="humTxt">Off</span></div></div>
+      </div>
+
+      <div class="reles">
+        <div class="reles-ttl">Control manual</div>
+        <div class="rele-row">
+          <span class="rele-nombre">Humidificador</span>
+          <div class="rele-btns" data-rele="hum">
+            <button data-val="on">ON</button>
+            <button data-val="off">OFF</button>
+            <button data-val="auto" class="sel">AUTO</button>
+          </div>
+        </div>
+        <div class="rele-row">
+          <span class="rele-nombre">Ventilador</span>
+          <div class="rele-btns" data-rele="vent">
+            <button data-val="off">ON</button>
+            <button data-val="on">OFF</button>
+            <button data-val="auto" class="sel">AUTO</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="spark">
+        <div class="blab">
+          <span>Historial</span>
+          <span><i style="background:var(--cold)"></i>HR&nbsp;&nbsp;<i style="background:var(--warm)"></i>°C</span>
+        </div>
+        <canvas id="spark" width="476" height="92"></canvas>
+      </div>
+
+      <div class="legend">
+        <span><i style="background:var(--cold)"></i>Niebla / aire frío</span>
+        <span><i style="background:var(--warm)"></i>Calor</span>
+      </div>
+
+      <div class="hint" id="connHint">Datos simulados. Conecta la Pi por WebSocket para datos reales.</div>
+    </div>
+
+    <div id="camposInfo" class="campos-info hidden"></div>
+
+    <div id="wolframPanel" class="hidden">
+      <button class="wf-close" aria-label="Cerrar">×</button>
+      <h3>Análisis simbólico · <span>Wolfram α</span></h3>
+      <div id="wolframBody"></div>
+      <div id="wolframOut">Pulsa graficar / div / rot / ∂ resolver, o haz clic en una flecha de la escena para medir un punto.</div>
+    </div>
+
+    <div id="tip">Arrastra para girar · rueda para zoom</div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

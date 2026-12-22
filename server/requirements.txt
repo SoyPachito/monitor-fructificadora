@@ -1,0 +1,15 @@
+# Dependencias del backend — Monitor 3D de Fructificadora
+# Instalar con: pip install -r requirements.txt
+
+# Framework web y servidor ASGI
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0   # incluye websockets y watchfiles (para --reload)
+
+# Comunicación con el Arduino por puerto serial
+pyserial>=3.5
+
+# Cliente HTTP asíncrono para el Wolfram Alpha Full Results API
+httpx>=0.27.0
+
+# Carga automática de server/.env (WOLFRAM_APP_ID, DATA_CSV, ...)
+python-dotenv>=1.0.0
